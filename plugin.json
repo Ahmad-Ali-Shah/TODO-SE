@@ -1,0 +1,28 @@
+{
+  "name": "software-design-sts",
+  "displayName": "Software Design STs",
+  "version": "2.0.0",
+  "description": "Design-first multi-agent Software Engineering & Scrum automation triggered via /todo. Talks like a human on a phone call, auto-updates brain.md, routes every agent to the cheapest qualifying model (Qwen, DeepSeek, Gemini, Claude, GPT, Ollama), proves UML/GRASP/GoF + animated HTML prototypes first, and ships in verified Scrum sprints.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Ahmad Ali"
+  },
+  "homepage": "https://github.com/i250817-oss/TODO-SE",
+  "repository": "https://github.com/i250817-oss/TODO-SE",
+  "license": "MIT",
+  "keywords": [
+    "todo",
+    "software-design",
+    "uml",
+    "grasp",
+    "gof",
+    "scrum",
+    "multi-agent",
+    "model-router"
+  ],
+  "suggestedPrompts": [
+    "/todo Build an online futsal court booking app",
+    "/todo Design a clinic management system with appointments and billing",
+    "/todo Plan and architect an e-commerce store with swappable payment gateways"
+  ]
+}

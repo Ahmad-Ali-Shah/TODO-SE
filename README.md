@@ -1,0 +1,68 @@
+<p align="center">
+  <img src="./assets/logo.svg" alt="Software Design STs — /todo Robot Logo" width="200" />
+</p>
+
+<h1 align="center">Software Design STs (<code>/todo</code>)</h1>
+
+<p align="center">
+  <b>Design-First Multi-Agent Software Engineering &amp; Scrum Plugin for Any AI Tool</b><br />
+  Type <code>/todo</code> in any AI coding agent to interview like a human, auto-update <code>brain.md</code>, route to the cheapest capable models, prove UML + animated HTML prototypes first, and ship clean code in Scrum sprints.
+</p>
+
+---
+
+## Install in 1 Command
+
+Run this inside any project folder (attaches `/todo` globally and to your current repo):
+
+```bash
+curl -sSL https://raw.githubusercontent.com/i250817-oss/TODO-SE/main/install.sh | bash
+```
+
+Or clone and run locally:
+
+```bash
+git clone https://github.com/i250817-oss/TODO-SE.git
+bash TODO-SE/install.sh
+```
+
+> Use `--global` to install system-wide only, or `--project` to attach to the current folder only.
+
+---
+
+## How to Include & Trigger `/todo` in Any AI Tool
+
+| AI Tool | Where `install.sh` Attaches | How You Trigger It |
+| :--- | :--- | :--- |
+| **Antigravity** | `~/.gemini/config/plugins/software-design-sts/` & `.agents/skills/todo/` | Type `/todo <your idea>` |
+| **Claude Code** | `~/.claude/commands/todo.md` & `.claude/commands/todo.md` | Type `/todo <your idea>` |
+| **Gemini CLI** | `~/.gemini/commands/todo.toml` & `.gemini/commands/todo.toml` | Type `/todo <your idea>` |
+| **Cursor / Windsurf** | `.cursor/rules/todo.mdc` | Type `/todo <your idea>` |
+| **Codex / Copilot / OpenCode / Any Agent** | `AGENTS.md` & `.agents/skills/todo/SKILL.md` | Type `/todo <your idea>` |
+
+---
+
+## Optional: Pick the Cheapest Models Automatically
+
+Works with **Qwen 3, DeepSeek, Gemini, Claude, GPT, Ollama, and Image models** — never burns expensive tokens on simple tasks:
+
+```bash
+python3 .agents/skills/todo/scripts/model_router.py \
+  --available "qwen3,deepseek-v3,gemini-flash,claude-opus,imagen-3"
+```
+
+---
+
+## What Happens When You Type `/todo`
+
+1. **Phone-Call Discovery (Zero Jargon):** A 3-agent squad (`client-liaison`, `note-taker`, `gap-questioner`) chats with you in simple everyday words and updates `brain.md` automatically.
+2. **Smart Model Routing:** A tiny cheap `task-dispatcher` assigns each role to the cheapest model that nails that capability (with automatic `429` failover).
+3. **Design Before Code:** Builds Use Cases, Domain Model (breaking every many-to-many with SQL proof), SSD, Design SD, DCD, Package, Component, Deployment, and Activity diagrams using GRASP & GoF patterns.
+4. **Animated HTML Preview First:** Shows you a clickable HTML/CSS/SVG prototype and loops until you say *"Approved"*.
+5. **Scrum Sprints & QA:** Codes Right-to-Left (`Leaf -> Controller`), verifies every task with a cheap QA auditor, and updates you at every sprint checkpoint.
+
+---
+
+## License
+
+MIT

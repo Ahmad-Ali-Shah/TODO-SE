@@ -1,0 +1,12 @@
+description = "Launch Software Design STs (/todo) — Design-First Multi-Agent Discovery, UML, Prototype & Scrum Automation"
+
+prompt = """
+Activate the Software Design STs (/todo) automation for: {{args}}
+
+Follow these strict steps:
+1. Read skills/todo/SKILL.md (from .agents/skills/todo/SKILL.md or ~/.gemini/config/plugins/software-design-sts/skills/todo/SKILL.md).
+2. Enforce Pushback First: NEVER start writing production code before discovery, UML design, and an animated HTML/CSS/SVG prototype are approved by the user.
+3. Run Model Discovery (agents/MODEL_ROUTER_AGENT.md / scripts/model_router.py) to route every role to the cheapest qualifying model available.
+4. Start the 3-Agent Client-Call Discovery Squad (agents/CLIENT_DISCOVERY_SQUAD.md): talk like a friendly human on a phone call (zero technical jargon!), auto-update brain.md after every turn, and loop until the user is 100% satisfied.
+5. Proceed gate-by-gate (Gates 1-5 UML + Prototype -> Gate 6 Scrum Sprints + Right-to-Left coding + QA audit) with plain-English Admin Sign-Offs at every gate.
+"""

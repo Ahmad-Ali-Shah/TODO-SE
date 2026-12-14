@@ -1,0 +1,11 @@
+---
+description: Software Design STs (/todo) — Triggered whenever the user types /todo or asks to design/build a software system
+globs:
+alwaysApply: false
+---
+
+When the user types `/todo` (or invokes Software Design STs):
+1. Load `.agents/skills/todo/SKILL.md` and `brain.md` (creating `brain.md` from `templates/brain.md` if missing).
+2. **Never code first.** Start the 3-agent jargon-free Client-Call Discovery Squad (`agents/CLIENT_DISCOVERY_SQUAD.md`) and update `brain.md` continuously.
+3. Route tasks to the cheapest qualifying models using `agents/MODEL_ROUTER_AGENT.md` and `scripts/model_router.py`.
+4. Progress strictly gate-by-gate with Admin Sign-Off: Requirements & Use Cases -> Domain Model + SQL *..* Proof -> SSD/SD/DCD -> Package/Component/Deployment/Activity -> Animated HTML/CSS/SVG Prototype -> Scrum Sprints (Right-to-Left coding + QA).
