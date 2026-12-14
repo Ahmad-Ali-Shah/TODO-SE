@@ -59,7 +59,7 @@ python3 .agents/skills/todo/scripts/model_router.py \
 2. **Smart Model Routing:** A tiny cheap `task-dispatcher` assigns each role to the cheapest model that nails that capability (with automatic `429` failover).
 3. **Design Before Code:** Builds Use Cases, Domain Model (breaking every many-to-many with SQL proof), SSD, Design SD, DCD, Package, Component, Deployment, and Activity diagrams using GRASP & GoF patterns.
 4. **Animated HTML Preview First:** Shows you a clickable HTML/CSS/SVG prototype and loops until you say *"Approved"*.
-5. **Scrum Sprints & QA:** Codes Right-to-Left (`Leaf -> Controller`), verifies every task with a cheap QA auditor, and updates you at every sprint checkpoint.
+5. **Your Code Style + Scrum Sprints & QA:** Locks your exact coding & naming preference (`full camelCase`, short concise vars like `s`/`sum`, `snake_case`, braces, comments) in `brain.md`, codes Right-to-Left (`Leaf -> Controller`), verifies every task with a cheap QA auditor, and updates you at every sprint checkpoint.
 
 ---
 

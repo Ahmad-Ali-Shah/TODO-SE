@@ -51,7 +51,8 @@ Three agents run together in a natural loop until zero blind spots remain:
 - Build a clickable, animated **HTML/CSS/SVG** prototype with **100% Black-Box copy** and polymorphic transition specs.
 - Show the user! Loop on feedback (*"change X to Y"*) until the user explicitly approves.
 
-### Phase E — Gate 6: Scrum Sprints, Right-to-Left Coding & Small Verifier QA (`references/SCRUM_AUTOMATION.md` & `references/AUTONOMOUS_SWARM_SERVER.md`)
+### Phase E — Gate 6: Code Style Lock, Scrum Sprints, Right-to-Left Coding & Small Verifier QA (`references/CODE_STYLE_PROFILE.md`, `references/SCRUM_AUTOMATION.md` & `references/AUTONOMOUS_SWARM_SERVER.md`)
+- **Lock Code Formatting Profile First:** Confirm the user's preferred naming & formatting style (`full_camelCase` vs `short_concise` vs `snake_case`, indent, braces, comment style) in `brain.md` (`references/CODE_STYLE_PROFILE.md`). Every `dev-agent` MUST follow it and `qa-audit-agent` enforces it!
 - Break approved Use Cases & SDs into Scrum Sprints (`sprints/SPRINT_BOARD.md`) with disjoint file locks for parallel `dev-agent` workers.
 - Code strictly **Right-to-Left (`Leaf → Domain → Interfaces/Strategies → PreparedStatement DAO → Controller → Thin UI`)**.
 - **`qa-audit-agent` + `task-dispatcher` Verification Gate:** Run tests, audit GRASP/coupling/SQL-injection/Git discipline, update `brain.md`, and present a 5-line **Admin Sprint Checkpoint** after every sprint!

@@ -85,6 +85,11 @@
 - **Resolved `*..*` Relationships:** `<e.g., Order 1—* OrderItem *—1 Product (verified with SQL rows)>`
 - **Applied GRASP & GoF Patterns:** `<e.g., Controller, Creator, Strategy (Pricing), Adapter (Payment), Repository (JDBC)>`
 - **UI Design Tokens:** Primary `#1700D1` | Accent `#C8FF2E` | Canvas `#0A0A0C` | Success `#22C55E` | Copy: `100% Black-Box`
+- **User Code Formatting Profile (`references/CODE_STYLE_PROFILE.md`):**
+  - `variable_naming`: `<full_camelCase | short_concise (s, sum, amt) | snake_case | custom>`
+  - `class_naming`: `<PascalCase>` | `method_naming`: `<camelCase>` | `constant_naming`: `<UPPER_SNAKE_CASE>`
+  - `indentation`: `<4 spaces | 2 spaces>` | `brace_style`: `<K&R same-line | Allman next-line>`
+  - `comment_style`: `<minimal_why_only | none | javadoc_public>` | `coding_tone`: `<clean_direct>`
 - **Graphify Knowledge Index:** `graphify-out/GRAPH_REPORT.md` (Last synced: `<YYYY-MM-DD>` | God Nodes: `<Top 3–5 symbols>`)
 
 ---
