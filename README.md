@@ -16,13 +16,13 @@
 Run this inside any project folder (attaches `/todo` globally and to your current repo):
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/i250817-oss/TODO-SE/main/install.sh | bash
+curl -sSL https://raw.githubusercontent.com/Ahmad-Ali-Shah/TODO-SE/main/install.sh | bash
 ```
 
 Or clone and run locally:
 
 ```bash
-git clone https://github.com/i250817-oss/TODO-SE.git
+git clone https://github.com/Ahmad-Ali-Shah/TODO-SE.git
 bash TODO-SE/install.sh
 ```
 

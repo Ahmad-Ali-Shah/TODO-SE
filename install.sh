@@ -8,7 +8,7 @@
 #   bash install.sh --project    -> installs into current project directory only
 set -euo pipefail
 
-REPO_URL="https://github.com/i250817-oss/TODO-SE.git"
+REPO_URL="https://github.com/Ahmad-Ali-Shah/TODO-SE.git"
 MODE="${1:-both}"
 
 # Resolve source directory (supports both local clone and `curl ... | bash`)
