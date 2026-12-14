@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 280" width="1100" height="280">
+  <defs>
+    <style>
+      .bg { fill: #0A0A0C; }
+      .sub { font-family: 'JetBrains Mono', monospace; font-size: 11px; fill: #C8FF2E; letter-spacing: 1px; }
+      .title { font-family: 'Space Grotesk', 'DejaVu Sans', sans-serif; font-size: 20px; font-weight: 700; fill: #FFFFFF; }
+      .tier1 { fill: #2A1215; stroke: #EF4444; stroke-width: 2; rx: 8; }
+      .tier2 { fill: #121833; stroke: #1700D1; stroke-width: 2; rx: 8; }
+      .tier3 { fill: #0F261A; stroke: #22C55E; stroke-width: 2; rx: 8; }
+      .tname { font-family: 'Space Grotesk', 'DejaVu Sans', sans-serif; font-size: 15px; font-weight: 700; fill: #FFFFFF; }
+      .cost { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; }
+      .desc { font-family: 'Space Grotesk', 'DejaVu Sans', sans-serif; font-size: 11px; fill: #CBD5E1; }
+      .barbg { fill: #1E293B; rx: 5; }
+    </style>
+  </defs>
+  <rect class="bg" width="1100" height="280" rx="12"/>
+  <rect x="0" y="0" width="8" height="280" fill="#22C55E"/>
+  <text x="28" y="34" class="sub">TOKEN OPTIMIZATION ENGINE • 60-80% COST REDUCTION</text>
+  <text x="28" y="58" class="title">3-Tier Model Routing + Progressive Disclosure + Compact Handoffs</text>
+
+  <!-- Tier 1 -->
+  <rect x="28" y="80" width="330" height="175" class="tier1"/>
+  <text x="44" y="106" class="cost" style="fill:#FCA5A5;">TIER 1 • HEAVY REASONING (10x COST)</text>
+  <text x="44" y="130" class="tname">Pro / Opus / o3</text>
+  <text x="44" y="154" class="desc">• Use ONLY ~15% of total turns</text>
+  <text x="44" y="174" class="desc">• Gate 3-4 GRASP &amp; GoF Tradeoffs</text>
+  <text x="44" y="194" class="desc">• Complex Design SDs &amp; Concurrency</text>
+  <rect x="44" y="214" width="296" height="16" class="barbg"/>
+  <rect x="44" y="214" width="48" height="16" fill="#EF4444" rx="5"/>
+  <text x="102" y="226" class="cost" style="fill:#FCA5A5;font-size:10px;">15% OF WORKFLOW</text>
+
+  <!-- Tier 2 -->
+  <rect x="385" y="80" width="330" height="175" class="tier2"/>
+  <text x="401" y="106" class="cost" style="fill:#93C5FD;">TIER 2 • FAST BALANCED (2x COST)</text>
+  <text x="401" y="130" class="tname">Flash / Sonnet</text>
+  <text x="401" y="154" class="desc">• Default workhorse (~55% of turns)</text>
+  <text x="401" y="174" class="desc">• Discovery, PlantUML, HTML Prototypes</text>
+  <text x="401" y="194" class="desc">• Right-to-Left Sprint Implementation</text>
+  <rect x="401" y="214" width="296" height="16" class="barbg"/>
+  <rect x="401" y="214" width="165" height="16" fill="#3B82F6" rx="5"/>
+  <text x="574" y="226" class="cost" style="fill:#93C5FD;font-size:10px;">55% WORKFLOW</text>
+
+  <!-- Tier 3 -->
+  <rect x="742" y="80" width="330" height="175" class="tier3"/>
+  <text x="758" y="106" class="cost" style="fill:#86EFAC;">TIER 3 • ULTRA-LIGHT (0.3x COST)</text>
+  <text x="758" y="130" class="tname">Flash-Lite / Haiku</text>
+  <text x="758" y="154" class="desc">• High-volume ops (~30% of turns)</text>
+  <text x="758" y="174" class="desc">• Grep, Test Runs, Antipattern Audits</text>
+  <text x="758" y="194" class="desc">• Compact 5-Line Admin Checkpoints</text>
+  <rect x="758" y="214" width="296" height="16" class="barbg"/>
+  <rect x="758" y="214" width="95" height="16" fill="#22C55E" rx="5"/>
+  <text x="862" y="226" class="cost" style="fill:#86EFAC;font-size:10px;">30% WORKFLOW</text>
+</svg>

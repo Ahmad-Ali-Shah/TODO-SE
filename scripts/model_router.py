@@ -559,7 +559,7 @@ def route_swarm(
 
 def format_markdown(result: dict[str, Any], explain: bool = False) -> str:
     lines: list[str] = []
-    lines.append("# SDA Architect Swarm v2.0 — Dynamic Model Routing Table")
+    lines.append("# Software Design STs (/todo) — Dynamic Model Routing Table")
     lines.append("")
     lines.append(
         f"**Discovered LLMs ({len(result['available_llms'])}):** "

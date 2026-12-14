@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 360" width="1100" height="360">
+  <defs>
+    <marker id="arr-lime" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C8FF2E"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <style>
+      .bg { fill: #0A0A0C; }
+      .panel { fill: #10121C; stroke: #2E2B5F; stroke-width: 1.5; rx: 10; }
+      .sub { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; fill: #C8FF2E; letter-spacing: 1px; }
+      .title { font-family: 'Space Grotesk', 'DejaVu Sans', sans-serif; font-size: 18.5px; font-weight: 700; fill: #FFFFFF; }
+      .sec-tag { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; fill: #C8FF2E; letter-spacing: 0.6px; }
+      .user-box { fill: #1700D1; stroke: #C8FF2E; stroke-width: 2; rx: 8; }
+      .orch-box { fill: #1E1B4B; stroke: #C8FF2E; stroke-width: 2; rx: 8; }
+      .brain-box { fill: #14261C; stroke: #22C55E; stroke-width: 2.2; rx: 9; }
+      .worker-box { fill: #121420; stroke: #4338CA; stroke-width: 1.6; rx: 7; }
+      .pill { fill: #121420; stroke: #4338CA; stroke-width: 1.2; rx: 5; }
+      .pill-green { fill: #0D1F17; stroke: #22C55E; stroke-width: 1.2; rx: 5; }
+      .loop-pill { fill: #14261C; stroke: #C8FF2E; stroke-width: 1.6; rx: 13; }
+      .h1 { font-family: 'Space Grotesk', 'DejaVu Sans', sans-serif; font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+      .h2 { font-family: 'Space Grotesk', 'DejaVu Sans', sans-serif; font-size: 11.5px; font-weight: 700; fill: #FFFFFF; }
+      .tag { font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; fill: #C8FF2E; }
+      .tag-green { font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; fill: #86EFAC; }
+      .desc { font-family: 'Space Grotesk', 'DejaVu Sans', sans-serif; font-size: 10px; fill: #CBD5E1; }
+      .mono { font-family: 'JetBrains Mono', monospace; font-size: 9px; fill: #E2E8F0; }
+      .line-lime { stroke: #C8FF2E; stroke-width: 1.7; fill: none; marker-end: url(#arr-lime); }
+      .line-lime-bi { stroke: #C8FF2E; stroke-width: 1.6; fill: none; marker-start: url(#arr-lime); marker-end: url(#arr-lime); }
+      .line-green { stroke: #22C55E; stroke-width: 1.7; fill: none; marker-end: url(#arr-green); }
+      .line-green-bi { stroke: #22C55E; stroke-width: 1.6; fill: none; marker-start: url(#arr-green); marker-end: url(#arr-green); }
+    </style>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect class="bg" width="1100" height="360" rx="12"/>
+  <rect x="0" y="0" width="8" height="360" fill="#1700D1"/>
+
+  <!-- Header -->
+  <text x="26" y="27" class="sub">SDA-ARCHITECT-SWARM v2.0 • AUTONOMOUS SINGLE-PROMPT SERVER</text>
+  <text x="26" y="49" class="title">Human Client-Call Squad → Self-Updating brain.md &amp; Model Router → Parallel Scrum Swarm</text>
+
+  <!-- ==================== COLUMN 1: LEFT — 3-AGENT CLIENT-CALL SQUAD ==================== -->
+  <rect x="24" y="64" width="322" height="232" class="panel" style="stroke:#1700D1;"/>
+  <text x="38" y="82" class="sec-tag">1. 3-AGENT HUMAN CLIENT-CALL SQUAD</text>
+
+  <!-- Human User -->
+  <rect x="38" y="92" width="294" height="44" class="user-box"/>
+  <text x="50" y="110" class="tag">HUMAN ADMIN (PRODUCT OWNER)</text>
+  <text x="50" y="126" class="h2">User — Plain English • "Change X to Y"</text>
+
+  <!-- Bi-directional User <-> client-liaison -->
+  <line x1="185" y1="138" x2="185" y2="156" class="line-lime-bi"/>
+
+  <!-- client-liaison -->
+  <rect x="38" y="158" width="294" height="44" class="orch-box"/>
+  <text x="50" y="176" class="tag">CONVERSATIONAL HOST • ZERO JARGON</text>
+  <text x="50" y="192" class="h2">client-liaison</text>
+  <text x="148" y="192" class="desc">Interviews &amp; Demos Previews</text>
+
+  <!-- Arrows client-liaison <-> note-taker & gap-questioner -->
+  <line x1="107" y1="204" x2="107" y2="220" class="line-green-bi"/>
+  <line x1="263" y1="204" x2="263" y2="220" class="line-lime-bi"/>
+
+  <!-- note-taker -->
+  <rect x="38" y="222" width="136" height="62" class="brain-box" style="stroke-width:1.8;"/>
+  <text x="48" y="240" class="tag-green">LIVE SCRIBE</text>
+  <text x="48" y="256" class="h2">note-taker</text>
+  <text x="48" y="272" class="desc">Auto-patches brain.md</text>
+
+  <!-- Horizontal arrow note-taker <-> gap-questioner -->
+  <line x1="176" y1="253" x2="194" y2="253" class="line-lime-bi"/>
+
+  <!-- gap-questioner -->
+  <rect x="196" y="222" width="136" height="62" class="worker-box"/>
+  <text x="206" y="240" class="tag">BLIND-SPOT HUNTER</text>
+  <text x="206" y="256" class="h2">gap-questioner</text>
+  <text x="206" y="272" class="desc">Flags edge cases &amp; gaps</text>
+
+  <!-- ==================== COLUMN 2: CENTER — BRAIN.MD + TASK-DISPATCHER ==================== -->
+  <!-- Connectors Left -> Center -->
+  <line x1="346" y1="118" x2="384" y2="118" class="line-green"/>
+  <text x="351" y="111" class="tag-green">sync</text>
+  <line x1="346" y1="244" x2="384" y2="244" class="line-lime"/>
+  <text x="348" y="237" class="tag">route</text>
+
+  <!-- Self-Updating brain.md -->
+  <rect x="386" y="64" width="322" height="104" class="brain-box"/>
+  <text x="400" y="83" class="tag-green">PERSISTENT LIVING MEMORY • ZERO CONTEXT ROT</text>
+  <text x="400" y="103" class="h1">Self-Updating brain.md</text>
+  <text x="400" y="121" class="desc">Vision • Confirmed vs Open Gaps • Gate Sign-Off Ledger</text>
+  <text x="400" y="136" class="desc">Locked UML/GoF Invariants • Active Sprint • Lessons Log</text>
+  <rect x="400" y="144" width="212" height="17" class="pill-green"/>
+  <text x="409" y="156" class="tag-green">+ graphify AST/Doc Structural Index</text>
+
+  <!-- Bi-directional brain.md <-> task-dispatcher -->
+  <line x1="547" y1="170" x2="547" y2="190" class="line-green-bi"/>
+  <text x="556" y="184" class="tag-green">read / auto-patch</text>
+
+  <!-- Small task-dispatcher -->
+  <rect x="386" y="192" width="322" height="104" class="orch-box"/>
+  <text x="400" y="211" class="tag">SMALL MODEL-AGNOSTIC ROUTER • 429 FAILOVER</text>
+  <text x="400" y="231" class="h1">task-dispatcher</text>
+  <text x="400" y="248" class="desc">Spawns Parallel Workers • Enforces Disjoint File Locks</text>
+
+  <!-- 5 Model Pills -->
+  <rect x="400" y="261" width="50" height="22" class="pill"/>
+  <text x="412" y="275" class="mono">Qwen</text>
+
+  <rect x="456" y="261" width="66" height="22" class="pill"/>
+  <text x="465" y="275" class="mono">DeepSeek</text>
+
+  <rect x="528" y="261" width="56" height="22" class="pill"/>
+  <text x="538" y="275" class="mono">Gemini</text>
+
+  <rect x="590" y="261" width="56" height="22" class="pill"/>
+  <text x="600" y="275" class="mono">Claude</text>
+
+  <rect x="652" y="261" width="46" height="22" class="pill" style="stroke:#C8FF2E;"/>
+  <text x="660" y="275" class="mono" style="fill:#C8FF2E;">Image</text>
+
+  <!-- ==================== FAN-OUT BUS: CENTER -> RIGHT ==================== -->
+  <path d="M 708 244 L 728 244" stroke="#C8FF2E" stroke-width="1.8" fill="none"/>
+  <path d="M 728 109 L 728 271" stroke="#C8FF2E" stroke-width="1.8" fill="none"/>
+  <line x1="728" y1="109" x2="746" y2="109" class="line-lime"/>
+  <line x1="728" y1="149" x2="746" y2="149" class="line-lime"/>
+  <line x1="728" y1="190" x2="746" y2="190" class="line-lime"/>
+  <line x1="728" y1="230" x2="746" y2="230" class="line-lime"/>
+  <line x1="728" y1="271" x2="746" y2="271" class="line-lime"/>
+
+  <!-- ==================== COLUMN 3: RIGHT — PARALLEL SCRUM SWARM ==================== -->
+  <rect x="748" y="64" width="328" height="232" class="panel" style="stroke:#4338CA;"/>
+  <text x="762" y="82" class="sec-tag">3. PARALLEL SCRUM ENGINEERING SWARM</text>
+
+  <!-- Worker 1: analyst -->
+  <rect x="762" y="92" width="300" height="34" class="worker-box"/>
+  <text x="774" y="113" class="h2">analyst</text>
+  <text x="844" y="113" class="desc">FURPS+ • Use Cases • Domain &amp; SQL *..*</text>
+
+  <!-- Worker 2: architect -->
+  <rect x="762" y="132" width="300" height="34" class="worker-box" style="stroke:#C8FF2E;"/>
+  <text x="774" y="153" class="h2" style="fill:#C8FF2E;">architect</text>
+  <text x="844" y="153" class="desc">SSD/SD/DCD • GRASP/GoF • Heavy Tier</text>
+
+  <!-- Worker 3: ui-prototype -->
+  <rect x="762" y="173" width="300" height="34" class="worker-box"/>
+  <text x="774" y="194" class="h2">ui-prototype</text>
+  <text x="858" y="194" class="desc">Interactive HTML/CSS/SVG • Tokens</text>
+
+  <!-- Worker 4: dev -->
+  <rect x="762" y="213" width="300" height="34" class="worker-box"/>
+  <text x="774" y="234" class="h2">dev (1..N)</text>
+  <text x="844" y="234" class="desc">Right-to-Left Sprint Slices • 3-Tier</text>
+
+  <!-- Worker 5: qa-audit -->
+  <rect x="762" y="254" width="300" height="34" class="brain-box" style="stroke-width:1.6;"/>
+  <text x="774" y="275" class="h2" style="fill:#86EFAC;">qa-audit</text>
+  <text x="844" y="275" class="desc">Small Verifier • Tests • Security QA</text>
+
+  <!-- ==================== BOTTOM: CONTINUOUS SATISFACTION FEEDBACK LOOP ==================== -->
+  <path d="M 912 296 L 912 330 L 185 330 L 185 299" class="line-lime"/>
+  <rect x="275" y="316" width="550" height="27" class="loop-pill"/>
+  <text x="550" y="333" text-anchor="middle" class="tag">ITERATIVE SATISFACTION LOOP: Preview / Sprint Review → "Change X to Y" → Patch brain.md → Re-Run</text>
+</svg>

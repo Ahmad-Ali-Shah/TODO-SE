@@ -1,6 +1,6 @@
 # Autonomous Swarm Server — Single-Prompt Operational Blueprint (v2.0)
 
-This playbook turns `sda-architect-swarm` into a **wholly functioning, single-prompt autonomous server of specialized agents** synchronized by ONE self-updating persistent memory (`brain.md`) and structural code graph (`graphify`).
+This playbook turns Software Design STs (`/todo`) into a **wholly functioning, single-prompt autonomous server of specialized agents** synchronized by ONE self-updating persistent memory (`brain.md`) and structural code graph (`graphify`).
 
 ---
 

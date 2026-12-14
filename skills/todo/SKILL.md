@@ -9,7 +9,7 @@ description: >-
   Scrum Sprints, Right-to-Left coding, and 60-90% token savings.
 ---
 
-# SDA Architect Swarm v2.0 — Self-Organizing AI Software Company
+# Software Design STs (/todo) — Self-Organizing AI Software Company
 
 > **Core Law:** *Never let an AI coding agent jump straight into writing code.* Talk to the user like a normal human on a phone call, auto-build a living `brain.md`, route every role to the cheapest model that nails that capability, prove the architecture and animated UI prototype first, and execute in verified Scrum Sprints!
 

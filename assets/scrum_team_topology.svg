@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 340" width="1100" height="340">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C8FF2E"/>
+    </marker>
+    <style>
+      .bg { fill: #0A0A0C; }
+      .sub { font-family: 'JetBrains Mono', monospace; font-size: 11px; fill: #C8FF2E; letter-spacing: 1px; }
+      .title { font-family: 'Space Grotesk', 'DejaVu Sans', sans-serif; font-size: 20px; font-weight: 700; fill: #FFFFFF; }
+      .admin { fill: #1700D1; stroke: #C8FF2E; stroke-width: 2.5; rx: 8; }
+      .orch { fill: #1E1B4B; stroke: #C8FF2E; stroke-width: 2; rx: 8; }
+      .worker { fill: #121420; stroke: #4338CA; stroke-width: 2; rx: 8; }
+      .brain { fill: #14261C; stroke: #22C55E; stroke-width: 2; rx: 8; }
+      .h1 { font-family: 'Space Grotesk', 'DejaVu Sans', sans-serif; font-size: 13.5px; font-weight: 700; fill: #FFFFFF; }
+      .tag { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; fill: #C8FF2E; }
+      .desc { font-family: 'Space Grotesk', 'DejaVu Sans', sans-serif; font-size: 10.5px; fill: #CBD5E1; }
+      .line { stroke: #C8FF2E; stroke-width: 1.8; fill: none; marker-end: url(#arr); }
+      .dash { stroke: #22C55E; stroke-width: 1.5; stroke-dasharray: 5,4; fill: none; }
+    </style>
+  </defs>
+  <rect class="bg" width="1100" height="340" rx="12"/>
+  <rect x="0" y="0" width="8" height="340" fill="#1700D1"/>
+  <text x="28" y="34" class="sub">MULTI-AGENT SCRUM SWARM • ROLE BOUNDARIES &amp; ADMIN CHECKPOINTS</text>
+  <text x="28" y="58" class="title">Coordinated 6-Agent Engineering Team Powered by a Shared Project Brain</text>
+
+  <!-- Admin + Orchestrator + Brain top row -->
+  <rect x="28" y="82" width="275" height="76" class="admin"/>
+  <text x="44" y="104" class="tag">HUMAN PRODUCT OWNER</text>
+  <text x="44" y="124" class="h1">Admin (The User)</text>
+  <text x="44" y="144" class="desc">Approves Gates 0-5 &amp; Sprint Reviews</text>
+
+  <line x1="303" y1="120" x2="365" y2="120" class="line"/>
+
+  <rect x="370" y="82" width="335" height="76" class="orch"/>
+  <text x="386" y="104" class="tag">SCRUM MASTER • BALANCED TIER</text>
+  <text x="386" y="124" class="h1">orchestrator</text>
+  <text x="386" y="144" class="desc">Pushback First • Compact Handoffs • Updates Admin</text>
+
+  <line x1="705" y1="120" x2="767" y2="120" class="line"/>
+
+  <rect x="772" y="82" width="300" height="76" class="brain"/>
+  <text x="788" y="104" class="tag" style="fill:#86EFAC;">SHARED MEMORY (MAX 150 LINES)</text>
+  <text x="788" y="124" class="h1">brain/PROJECT_BRAIN.md</text>
+  <text x="788" y="144" class="desc">Decisions • Invariants • Graphify Map • Sprint Log</text>
+
+  <!-- Vertical distribution bus -->
+  <path d="M 537 158 L 537 186" stroke="#C8FF2E" stroke-width="2"/>
+  <path d="M 122 186 L 977 186" stroke="#C8FF2E" stroke-width="2"/>
+  <line x1="122" y1="186" x2="122" y2="210" class="line"/>
+  <line x1="335" y1="186" x2="335" y2="210" class="line"/>
+  <line x1="548" y1="186" x2="548" y2="210" class="line"/>
+  <line x1="762" y1="186" x2="762" y2="210" class="line"/>
+  <line x1="977" y1="186" x2="977" y2="210" class="line"/>
+
+  <!-- 5 Specialist Agents bottom row -->
+  <rect x="28" y="214" width="190" height="102" class="worker"/>
+  <text x="40" y="236" class="tag">BALANCED TIER</text>
+  <text x="40" y="256" class="h1">analyst-agent</text>
+  <text x="40" y="276" class="desc">FURPS+ &amp; Use Cases</text>
+  <text x="40" y="293" class="desc">Domain Model + SQL *..*</text>
+  <text x="40" y="308" class="desc">Gates 1 &amp; 2</text>
+
+  <rect x="240" y="214" width="190" height="102" class="worker" style="stroke:#C8FF2E;"/>
+  <text x="252" y="236" class="tag">HEAVY REASONING</text>
+  <text x="252" y="256" class="h1">architect-agent</text>
+  <text x="252" y="276" class="desc">SSD -> SD -> DCD</text>
+  <text x="252" y="293" class="desc">GRASP + GoF + L13 UML</text>
+  <text x="252" y="308" class="desc">Gates 3 &amp; 4</text>
+
+  <rect x="453" y="214" width="190" height="102" class="worker"/>
+  <text x="465" y="236" class="tag">BALANCED TIER</text>
+  <text x="465" y="256" class="h1">ui-prototype-agent</text>
+  <text x="465" y="276" class="desc">Animated HTML/CSS/SVG</text>
+  <text x="465" y="293" class="desc">Design Tokens + Black-Box</text>
+  <text x="465" y="308" class="desc">Gate 5 Preview</text>
+
+  <rect x="667" y="214" width="190" height="102" class="worker"/>
+  <text x="679" y="236" class="tag">BALANCED TIER</text>
+  <text x="679" y="256" class="h1">dev-agent</text>
+  <text x="679" y="276" class="desc">Right-to-Left Coding</text>
+  <text x="679" y="293" class="desc">3-Tier &amp; JDBC CRUD</text>
+  <text x="679" y="308" class="desc">Gate 6 Sprints</text>
+
+  <rect x="882" y="214" width="190" height="102" class="worker" style="stroke:#22C55E;"/>
+  <text x="894" y="236" class="tag" style="fill:#86EFAC;">ULTRA-LIGHT TIER</text>
+  <text x="894" y="256" class="h1">qa-audit-agent</text>
+  <text x="894" y="276" class="desc">Tests &amp; Edge Cases</text>
+  <text x="894" y="293" class="desc">GRASP/SQL-Inj Audit</text>
+  <text x="894" y="308" class="desc">Gate 6 QA Sign-Off</text>
+</svg>

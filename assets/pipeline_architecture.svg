@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 320" width="1100" height="320">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C8FF2E"/>
+    </marker>
+    <style>
+      .bg { fill: #0A0A0C; }
+      .title { font-family: 'Space Grotesk', 'DejaVu Sans', sans-serif; font-size: 20px; font-weight: 700; fill: #FFFFFF; }
+      .sub { font-family: 'JetBrains Mono', monospace; font-size: 11px; fill: #C8FF2E; letter-spacing: 1px; }
+      .box { fill: #121420; stroke: #1700D1; stroke-width: 2; rx: 8; }
+      .box-lime { fill: #121420; stroke: #C8FF2E; stroke-width: 2.5; rx: 8; }
+      .gnum { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; fill: #C8FF2E; }
+      .gtitle { font-family: 'Space Grotesk', 'DejaVu Sans', sans-serif; font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+      .gdesc { font-family: 'Space Grotesk', 'DejaVu Sans', sans-serif; font-size: 10.5px; fill: #CBD5E1; }
+      .badge { fill: #C8FF2E; rx: 4; }
+      .badgetxt { font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; fill: #0A0A0C; }
+      .line { stroke: #C8FF2E; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect class="bg" width="1100" height="320" rx="12"/>
+  <rect x="0" y="0" width="8" height="320" fill="#C8FF2E"/>
+  <text x="28" y="34" class="sub">SDA ARCHITECT SWARM • DESIGN-FIRST ENGINEERING PIPELINE</text>
+  <text x="28" y="60" class="title">The 7-Gate Zero-Mistake Workflow (Never Code Before Gate 5 Sign-Off)</text>
+
+  <!-- Row 1: Gates 0 to 3 -->
+  <rect x="28" y="84" width="235" height="86" class="box-lime"/>
+  <text x="42" y="105" class="gnum">GATE 0 • DISCOVERY</text>
+  <text x="42" y="125" class="gtitle">Plain-English Interview</text>
+  <text x="42" y="143" class="gdesc">Pushback First • Build Living</text>
+  <text x="42" y="158" class="gdesc">brain/PROJECT_BRAIN.md</text>
+
+  <line x1="263" y1="127" x2="293" y2="127" class="line"/>
+
+  <rect x="298" y="84" width="235" height="86" class="box"/>
+  <text x="312" y="105" class="gnum">GATE 1 • CLO1</text>
+  <text x="312" y="125" class="gtitle">FURPS+ &amp; Use Cases</text>
+  <text x="312" y="143" class="gdesc">Ownership Test • 3 UC Tests</text>
+  <text x="312" y="158" class="gdesc">Fully Dressed Black-Box MSS</text>
+
+  <line x1="533" y1="127" x2="563" y2="127" class="line"/>
+
+  <rect x="568" y="84" width="235" height="86" class="box"/>
+  <text x="582" y="105" class="gnum">GATE 2 • CLO2</text>
+  <text x="582" y="125" class="gtitle">Domain Model &amp; SQL *..*</text>
+  <text x="582" y="143" class="gdesc">No-Computer Test • Descriptions</text>
+  <text x="582" y="158" class="gdesc">Break *..* -> 1..* Middle Table</text>
+
+  <line x1="803" y1="127" x2="833" y2="127" class="line"/>
+
+  <rect x="838" y="84" width="235" height="86" class="box"/>
+  <text x="852" y="105" class="gnum">GATE 3 • GRASP + GoF</text>
+  <text x="852" y="125" class="gtitle">SSD -> Design SD -> DCD</text>
+  <text x="852" y="143" class="gdesc">4-Question GRASP Method</text>
+  <text x="852" y="158" class="gdesc">All 9 GRASP + 11 GoF Patterns</text>
+
+  <!-- Connector Row 1 to Row 2 -->
+  <path d="M 955 170 L 955 190 L 145 190 L 145 204" class="line"/>
+
+  <!-- Row 2: Gates 4 to 6 -->
+  <rect x="28" y="208" width="320" height="86" class="box"/>
+  <text x="42" y="229" class="gnum">GATE 4 • ARCHITECTURE &amp; WORKFLOW</text>
+  <text x="42" y="249" class="gtitle">Package, Component, Deploy &amp; Activity</text>
+  <text x="42" y="267" class="gdesc">&lt;&lt;import&gt;&gt;/&lt;&lt;access&gt;&gt; • Ball/Socket • SPOF Check</text>
+  <text x="42" y="282" class="gdesc">Swimlanes • Merge (OR) vs Join (Parallel AND)</text>
+
+  <line x1="348" y1="251" x2="383" y2="251" class="line"/>
+
+  <rect x="388" y="208" width="320" height="86" class="box-lime"/>
+  <text x="402" y="229" class="gnum">GATE 5 • SHOW BEFORE CODING</text>
+  <text x="402" y="249" class="gtitle">Animated HTML/CSS/SVG Prototype</text>
+  <text x="402" y="267" class="gdesc">Clickable Flows • Locked Design Tokens</text>
+  <text x="402" y="282" class="gdesc">100% Black-Box Copy • Admin Sign-Off Required!</text>
+
+  <line x1="708" y1="251" x2="743" y2="251" class="line"/>
+
+  <rect x="748" y="208" width="325" height="86" class="box"/>
+  <text x="762" y="229" class="gnum">GATE 6 • SCRUM SPRINTS &amp; QA</text>
+  <text x="762" y="249" class="gtitle">Right-to-Left Code (Leaf -> Controller)</text>
+  <text x="762" y="267" class="gdesc">3-Tier / Hexagonal • PreparedStatement CRUD</text>
+  <text x="762" y="282" class="gdesc">Automated QA Audit + Sprint Admin Checkpoints</text>
+
+  <rect x="920" y="18" width="153" height="22" class="badge"/>
+  <text x="932" y="33" class="badgetxt">ADMIN GATE SIGN-OFF</text>
+</svg>
