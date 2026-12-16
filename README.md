@@ -76,18 +76,25 @@ python3 .agents/skills/todo/scripts/model_router.py \
 </p>
 
 <p align="center">
-  <img src="./assets/proof/03_use_cases.png" alt="Gate 1 FURPS+ & Craig Larman Use Cases" width="620" /><br />
-  <sub>3. Measurable FURPS+ &amp; Craig Larman Use Case specifications</sub>
+  <img src="./assets/proof/03_use_cases.png" alt="Gate 1 FURPS+ & Craig Larman Use Cases" width="44%" />
+  &nbsp;
+  <img src="./assets/proof/03b_domain_model.png" alt="Gate 2 Conceptual Domain Model" width="44%" /><br />
+  <sub>3. Measurable FURPS+ Use Cases &amp; Conceptual Domain Model (zero methods, broken <code>*..*</code>)</sub>
+</p>
+
+<p align="center">
+  <img src="./assets/proof/03c_design_sd.png" alt="Gate 3 White-Box Design Sequence Diagram (4-Question GRASP)" width="820" /><br />
+  <sub>4. White-Box Design Sequence Diagram applying 4-Question GRASP + GoF Strategy / Factory / Observer / Adapter</sub>
 </p>
 
 <p align="center">
   <img src="./assets/proof/04_html_prototype.png" alt="Clickable Animated HTML Prototype Before Coding" width="820" /><br />
-  <sub>4. Clickable HTML/CSS/SVG prototype shown for approval before writing backend code</sub>
+  <sub>5. Clickable HTML/CSS/SVG prototype shown for approval before writing backend code</sub>
 </p>
 
 <p align="center">
   <img src="./assets/proof/05_signoff_codestyle.png" alt="Gate 5 Sign-Off & Code Style Lock" width="760" /><br />
-  <sub>5. Explicit Admin Sign-Off + user-selectable code style before Sprint 1 coding</sub>
+  <sub>6. Explicit Admin Sign-Off + user-selectable code style before Sprint 1 coding</sub>
 </p>
 
 ---
