@@ -141,5 +141,5 @@ python3 scripts/todo_console.py
 <p align="center">
   If this project helps you, give it a star on <a href="https://github.com/Ahmad-Ali-Shah/TODO-SE">GitHub</a>.<br/>
   Built by <a href="https://github.com/Ahmad-Ali-Shah">Ahmad Ali Shah</a> : <a href="https://linkedin.com/in/ahmad-ali-fastianstarhash">LinkedIn</a> : <a href="https://current-portfolio-seven-sigma.vercel.app">Portfolio</a><br/>
-  <b>Hope you like it ; np</b>
+  <b>Hope you like it :p </b>
 </p>
