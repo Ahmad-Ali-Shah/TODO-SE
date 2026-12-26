@@ -112,6 +112,11 @@ def run_single(live_models: list[str]) -> None:
     print(f"  {WHITE('Status')}   :  {GREEN(res['status']) if 'OK' in res['status'] else AMBER(res['status'])}")
     if res.get("estimated_savings_pct") is not None:
         print(f"  {WHITE('Savings')}  :  {ORANGE(str(res['estimated_savings_pct']) + '%')} {MUTED('estimated vs single flagship')}")
+    if res.get("attempts"):
+        print(f"\n  {MUTED('Attempts:')}")
+        for att in res["attempts"]:
+            st = GREEN(att["status"]) if att["status"] == "OK" else AMBER(att["status"])
+            print(f"    {MUTED('-')} {WHITE(att['model'].ljust(22))} {st}  {MUTED(str(att['latency_ms']) + 'ms')}")
     if res.get("output"):
         print(f"\n  {MUTED(res['output'])}")
     input(MUTED("\n  Press Enter to return..."))
