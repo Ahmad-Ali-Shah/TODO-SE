@@ -97,6 +97,23 @@ python3 .agents/skills/todo/scripts/model_router.py \
   <sub>6. Explicit Admin Sign-Off + user-selectable code style before Sprint 1 coding</sub>
 </p>
 
+<p align="center">
+  <img src="./assets/proof/07_todo_console.png" alt="TODO-SE Interactive Terminal Console" width="760" /><br />
+  <sub>7. Interactive CLI console (<code>python3 scripts/todo_console.py</code>) — live dispatch, N-branch graph, routing plan &amp; history</sub>
+</p>
+
+---
+
+## Interactive Console & Live Multi-Agent Scripts
+
+```bash
+python3 scripts/todo_console.py
+```
+
+- **Zero hardcoded API keys:** Fresh clones start at `0 models` in demo mode; connect any key via env vars (`GROQ_API_KEY`, `OPENROUTER_API_KEY`, `GEMINI_API_KEY`, `DEEPSEEK_API_KEY`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`), local Ollama (`TODO_USE_OLLAMA=1`), or any custom OpenAI-compatible endpoint (`providers.json`).
+- **`scripts/dispatch_agent.py`:** Live single-task dispatcher with automatic `429`/error failover and `brain/DISPATCH_LOG.jsonl` audit log.
+- **`scripts/graph_orchestrator.py`:** Dynamic `1..N` branch planner with independent Critic verification (`0–100`), selective escalation, and `brain/GRAPH_TRACE.jsonl`.
+
 ---
 
 ## Dynamic Model Router Benchmark (9 Agent Roles • 96.1% Cost Reduction)
