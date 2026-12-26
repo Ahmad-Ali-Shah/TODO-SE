@@ -15,6 +15,7 @@ import os
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -146,7 +147,7 @@ def _http_post_json(url: str, payload: dict[str, Any], headers: dict[str, str], 
 
 def call_provider(model_id: str, prompt: str, system: str, timeout: int = 45) -> dict[str, Any]:
     proto, api_model, env_key, url = PROVIDER_MAP[model_id]
-    api_key = os.environ.get(env_key, "") if env_key else ""
+    api_key = os.environ.get(env_key, "").strip() if env_key else ""
 
     if proto in ("openai", "openrouter"):
         headers = {"Authorization": f"Bearer {api_key}"}
@@ -185,7 +186,8 @@ def call_provider(model_id: str, prompt: str, system: str, timeout: int = 45) ->
         }
 
     if proto == "gemini":
-        endpoint = f"{url}/{api_model}:generateContent?key={api_key}"
+        safe_key = urllib.parse.quote(api_key, safe="")
+        endpoint = f"{url}/{api_model}:generateContent?key={safe_key}"
         payload = {
             "system_instruction": {"parts": [{"text": system}]},
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -273,7 +275,12 @@ def dispatch(
             attempts.append({"model": model_id, "status": "OK", "latency_ms": int((time.perf_counter() - t0) * 1000)})
             break
         except urllib.error.HTTPError as e:
-            attempts.append({"model": model_id, "status": f"HTTP_{e.code}", "latency_ms": int((time.perf_counter() - t0) * 1000)})
+            hint = ""
+            if e.code == 402:
+                hint = "_NO_CREDITS"
+            elif e.code == 401:
+                hint = "_BAD_KEY"
+            attempts.append({"model": model_id, "status": f"HTTP_{e.code}{hint}", "latency_ms": int((time.perf_counter() - t0) * 1000)})
         except Exception as e:
             attempts.append({"model": model_id, "status": f"ERR:{type(e).__name__}", "latency_ms": int((time.perf_counter() - t0) * 1000)})
 

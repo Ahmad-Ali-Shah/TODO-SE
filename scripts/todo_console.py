@@ -90,14 +90,14 @@ def wipe_transition(label: str) -> None:
         return
     w = 46
     pad = center_pad(w)
-    for i in range(1, 5):
+    for i in range(1, 6):
         clear()
-        filled = "█" * int(w * (i / 4))
+        filled = "█" * int(w * (i / 5))
         empty = "░" * (w - len(filled))
         print("\n" * 6)
         print(pad + ORANGE(f"  » {label}"))
         print(pad + ORANGE(filled) + BORDER(empty))
-        time.sleep(0.035)
+        time.sleep(0.085)
 
 
 def load_env_local() -> None:
@@ -173,7 +173,6 @@ def print_home(live_models: list[str]) -> None:
         ("4", "View Recent Activity", "Saved run history & scores"),
         ("5", "Add / Manage API Keys", "Saved locally (.env.local)"),
         ("6", "Custom AI Provider", "Any OpenAI-compatible URL"),
-        ("7", "Retro Jump Mini-Game", "Quick arcade break  [SPACE]"),
         ("0", "Exit", ""),
     ]
 
@@ -202,16 +201,18 @@ def manage_keys() -> None:
     while True:
         clear()
         box_w = 66
+        title_plain = "   ADD OR UPDATE API KEYS  (stored only in .env.local)"
         rows: list[tuple[str, int]] = [
             ("", 0),
-            (f"   {WHITE('ADD OR UPDATE API KEYS')}  {MUTED('(stored only in .env.local)')}", 55),
+            (f"   {WHITE('ADD OR UPDATE API KEYS')}  {MUTED('(stored only in .env.local)')}", len(title_plain)),
             (MUTED("  " + "─" * (box_w - 4)), box_w - 2),
         ]
         for idx, (env_name, label, hint) in enumerate(KEY_SLOTS, 1):
             val = os.environ.get(env_name, "")
-            badge = GREEN("SET") if val else MUTED("---")
-            plain = f"   [{idx}]  {label.ljust(15)} {hint.ljust(26)} {'SET' if val else '---'}"
-            rend = f"   {ORANGE('[' + str(idx) + ']')}  {WHITE(label.ljust(15))} {MUTED(hint.ljust(26))} {badge}"
+            st_txt = "SET" if val else "---"
+            badge = GREEN(st_txt) if val else MUTED(st_txt)
+            plain = f"   [{idx}]  {label.ljust(15)}{hint.ljust(28)}{st_txt}"
+            rend = f"   {ORANGE('[' + str(idx) + ']')}  {WHITE(label.ljust(15))}{MUTED(hint.ljust(28))}{badge}"
             rows.append((rend, len(plain)))
         rows.append(("", 0))
         rows.append((f"   {ORANGE('[0]')}  {MUTED('Back to menu')}", 19))
@@ -277,8 +278,8 @@ def run_graph_cli(live_models: list[str]) -> None:
     task = input(center_pad(52) + ORANGE("  > ") + WHITE("Describe your project: ")).strip()
     if not task:
         return
-    raw_n = input(center_pad(52) + MUTED("  Max branches [4]: ")).strip()
-    max_b = int(raw_n) if raw_n.isdigit() and int(raw_n) >= 1 else 4
+    raw_n = input(center_pad(52) + MUTED("  Max branches (Enter = auto): ")).strip()
+    max_b = int(raw_n) if raw_n.isdigit() and int(raw_n) >= 1 else 6
     use_dry = (not live_models) or input(center_pad(52) + MUTED("  Demo mode without API calls? (y/N): ")).strip().lower() == "y"
     pool = live_models if (live_models and not use_dry) else ["llama-3.3-70b", "deepseek-v3", "qwen3-235b", "gemini-2.5-flash", "claude-opus-4"]
     sim_fail = "b2" if (use_dry and max_b >= 2 and input(center_pad(52) + MUTED("  Simulate critic escalation on b2? (y/N): ")).strip().lower() == "y") else None
@@ -287,9 +288,10 @@ def run_graph_cli(live_models: list[str]) -> None:
         max_escalations=2, trace_path=GRAPH_TRACE, dry_run=use_dry,
         simulate_low_score_branch=sim_fail,
     )
+    hdr_plain = f"   GRAPH EXECUTION COMPLETE  {res['branches_created']} branches"
     rows: list[tuple[str, int]] = [
         ("", 0),
-        (f"   {WHITE('GRAPH EXECUTION COMPLETE')}  {CYAN(str(res['branches_created']) + ' branches')}", 38),
+        (f"   {WHITE('GRAPH EXECUTION COMPLETE')}  {CYAN(str(res['branches_created']) + ' branches')}", len(hdr_plain)),
         (MUTED("  " + "─" * 62), 64),
     ]
     for b in res["branches"]:
@@ -310,24 +312,27 @@ def show_routing_table(live_models: list[str]) -> None:
     pool = live_models or ["llama-3.3-70b", "deepseek-v3", "qwen3-235b", "gemini-2.5-flash", "claude-opus-4"]
     routing = mr.route_swarm(pool, mr.DEFAULT_CATALOG)
     cs = routing["cost_summary"]
+    box_w = 78
+    hdr = f"  {'ROLE'.ljust(20)}{'PRIMARY AI'.ljust(23)}{'COST'.ljust(8)}{'FIT'.ljust(7)}{'BACKUP'}"
     rows: list[tuple[str, int]] = [
         ("", 0),
-        (f"  {ORANGE('ROLE'.ljust(19))} {WHITE('PRIMARY AI'.ljust(19))} {MUTED('COST'.ljust(7))} {CYAN('FIT'.ljust(6))} {MUTED('BACKUP')}", 64),
-        (MUTED("  " + "─" * 66), 68),
+        (f"  {ORANGE('ROLE'.ljust(20))}{WHITE('PRIMARY AI'.ljust(23))}{MUTED('COST'.ljust(8))}{CYAN('FIT'.ljust(7))}{MUTED('BACKUP')}", len(hdr)),
+        (MUTED("  " + "─" * (box_w - 4)), box_w - 2),
     ]
     for item in routing["assignments"]:
-        fb = (item["fallback_chain"][0] if item["fallback_chain"] else "none")[:12]
+        fb = (item["fallback_chain"][0] if item["fallback_chain"] else "none")[:16]
         cost_s = f"{item['relative_cost']:.2f}x"
         fit_s = f"{item['role_fit_score']:.1f}"
-        plain = f"  {item['role'].ljust(19)} {item['primary_model'].ljust(19)} {cost_s.ljust(7)} {fit_s.ljust(6)} {fb}"
-        rend = f"  {WHITE(item['role'].ljust(19))} {GREEN(item['primary_model'].ljust(19))} {MUTED(cost_s.ljust(7))} {CYAN(fit_s.ljust(6))} {MUTED(fb)}"
+        plain = f"  {item['role'].ljust(20)}{item['primary_model'].ljust(23)}{cost_s.ljust(8)}{fit_s.ljust(7)}{fb}"
+        rend = f"  {WHITE(item['role'].ljust(20))}{GREEN(item['primary_model'].ljust(23))}{MUTED(cost_s.ljust(8))}{CYAN(fit_s.ljust(7))}{MUTED(fb)}"
         rows.append((rend, len(plain)))
-    rows.append((MUTED("  " + "─" * 66), 68))
+    rows.append((MUTED("  " + "─" * (box_w - 4)), box_w - 2))
     sv = f"{cs['estimated_savings_vs_flagship_pct']}% ({cs['weighted_swarm_cost_index']}x vs {cs['single_flagship_cost_index']}x)"
-    rows.append((f"  {WHITE('Est. Savings :')}  {ORANGE(sv)}", 16 + len(sv)))
+    sv_plain = f"  Est. Savings :  {sv}"
+    rows.append((f"  {WHITE('Est. Savings :')}  {ORANGE(sv)}", len(sv_plain)))
     rows.append(("", 0))
     print("\n")
-    draw_box(rows, 70)
+    draw_box(rows, box_w)
     input(center_pad(40) + MUTED("\n  Press Enter to return..."))
 
 
@@ -460,8 +465,6 @@ def main() -> int:
             manage_keys()
         elif choice == "6":
             add_custom_provider()
-        elif choice == "7":
-            retro_jump_game()
         elif choice == "0":
             print("\n" + center_pad(10) + MUTED("Goodbye.\n"))
             return 0
