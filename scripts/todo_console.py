@@ -153,18 +153,63 @@ def run_graph_cli(live_models: list[str]) -> None:
 def show_routing_table(live_models: list[str]) -> None:
     pool = live_models or ["llama-3.3-70b", "deepseek-v3", "qwen3-235b", "gemini-2.5-flash", "claude-opus-4"]
     routing = mr.route_swarm(pool, mr.DEFAULT_CATALOG)
-    print("\n" + mr.format_markdown(routing, explain=False))
+    cs = routing["cost_summary"]
+    print()
+    print(f"  {ORANGE('ROLE'.ljust(20))} {WHITE('PRIMARY AI'.ljust(20))} {MUTED('COST'.ljust(8))} {CYAN('SCORE'.ljust(7))} {MUTED('BACKUP')}")
+    print(BORDER("  " + "─" * 78))
+    for item in routing["assignments"]:
+        fb = item["fallback_chain"][0] if item["fallback_chain"] else "none"
+        cost_s = f"{item['relative_cost']:.2f}x"
+        score_s = f"{item['role_fit_score']:.1f}"
+        print(
+            f"  {WHITE(item['role'].ljust(20))} "
+            f"{GREEN(item['primary_model'].ljust(20))} "
+            f"{MUTED(cost_s.ljust(8))} "
+            f"{CYAN(score_s.ljust(7))} "
+            f"{MUTED(fb)}"
+        )
+    print(BORDER("  " + "─" * 78))
+    sw = cs["weighted_swarm_cost_index"]
+    fl = cs["single_flagship_cost_index"]
+    print(
+        f"  {WHITE('Estimated Savings')} :  {ORANGE(str(cs['estimated_savings_vs_flagship_pct']) + '%')}  "
+        f"{MUTED(f'({sw}x vs {fl}x single flagship)')}"
+    )
     input(MUTED("\n  Press Enter to return..."))
 
 
 def show_logs() -> None:
-    for label, path in (("DISPATCH HISTORY", DISPATCH_LOG), ("GRAPH TRACE", GRAPH_TRACE)):
-        print(f"\n  {ORANGE(label)} {MUTED('(' + str(path) + ')')}")
-        if not path.exists():
-            print(MUTED("    (empty)"))
-            continue
-        for line in path.read_text(encoding="utf-8").splitlines()[-5:]:
-            print(MUTED("    " + line[:110]))
+    print(f"\n  {ORANGE('RECENT TASKS')} {MUTED('(' + str(DISPATCH_LOG) + ')')}")
+    print(BORDER("  " + "─" * 78))
+    if not DISPATCH_LOG.exists():
+        print(MUTED("  (no runs yet)"))
+    else:
+        for raw in DISPATCH_LOG.read_text(encoding="utf-8").splitlines()[-6:]:
+            try:
+                rec = json.loads(raw)
+                ts = str(rec.get("timestamp", ""))[11:19]
+                role = str(rec.get("role", "?")).ljust(19)
+                model = str(rec.get("selected_model") or "none").ljust(18)
+                st_raw = str(rec.get("status", "?"))
+                st = GREEN(st_raw.ljust(18)) if "OK" in st_raw else AMBER(st_raw.ljust(18))
+                print(f"  {MUTED(ts)}  {WHITE(role)} {CYAN(model)} {st}")
+            except Exception:
+                continue
+
+    print(f"\n  {ORANGE('RECENT GRAPHS')} {MUTED('(' + str(GRAPH_TRACE) + ')')}")
+    print(BORDER("  " + "─" * 78))
+    if not GRAPH_TRACE.exists():
+        print(MUTED("  (no graph runs yet)"))
+    else:
+        for raw in GRAPH_TRACE.read_text(encoding="utf-8").splitlines()[-4:]:
+            try:
+                rec = json.loads(raw)
+                ts = str(rec.get("timestamp", ""))[11:19]
+                n_b = rec.get("branches_created", 0)
+                task = str(rec.get("task", ""))[:46]
+                print(f"  {MUTED(ts)}  {ORANGE(f'{n_b} branches')}  {WHITE(task)}")
+            except Exception:
+                continue
     input(MUTED("\n  Press Enter to return..."))
 
 
