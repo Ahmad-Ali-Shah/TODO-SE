@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="TODO SE : Plan, Route, Verify and Ship">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#1F1F24"/>
+    </pattern>
+    <linearGradient id="sweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF5500" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FF5500" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FF5500" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip">
+      <rect x="0" y="0" width="1200" height="280" rx="14" ry="14"/>
+    </clipPath>
+  </defs>
+  <style>
+    .sans { font-family: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'DejaVu Sans Mono', monospace; }
+  </style>
+  <g clip-path="url(#clip)">
+    <rect width="1200" height="280" fill="#0B0B0D"/>
+    <rect width="1200" height="280" fill="url(#dots)"/>
+
+    <!-- Travelling bottom orange accent beam -->
+    <line x1="0" y1="278.5" x2="1200" y2="278.5" stroke="#1C1C21" stroke-width="2"/>
+    <rect x="-280" y="276.5" width="280" height="3.5" fill="url(#sweep)">
+      <animate attributeName="x" from="-280" to="1200" dur="4.2s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Status dot & label -->
+    <circle cx="62" cy="54" r="3.5" fill="#FF5500">
+      <animate attributeName="opacity" values="1;0.25;1" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="76" y="58" class="mono" font-size="11.5" font-weight="600" fill="#A0A0A6" letter-spacing="1.4">
+      MULTI AGENT WORKFLOW : BY AHMAD ALI SHAH
+    </text>
+
+    <!-- Main Wordmark -->
+    <text x="58" y="156" class="sans" font-size="88" font-weight="800" fill="#F5F5F2" letter-spacing="-3">
+      TODO SE
+    </text>
+
+    <!-- Simple Tagline -->
+    <text x="62" y="202" class="mono" font-size="17" font-weight="500" fill="#FF5500" letter-spacing="0.6">
+      Plan  :  Route  :  Verify  :  Ship
+    </text>
+
+    <!-- Short Plain Subtitle -->
+    <text x="62" y="234" class="sans" font-size="15.5" font-weight="400" fill="#8A8A92">
+      Pick the right AI for every step and review work before you ship.
+    </text>
+
+    <!-- Right-side animated minimal node graph (3 nodes connected by pulsing lines) -->
+    <g transform="translate(860, 62)">
+      <line x1="60" y1="78" x2="150" y2="30" stroke="#30303A" stroke-width="1.8"/>
+      <line x1="60" y1="78" x2="150" y2="126" stroke="#30303A" stroke-width="1.8"/>
+      <line x1="150" y1="30" x2="245" y2="78" stroke="#30303A" stroke-width="1.8"/>
+      <line x1="150" y1="126" x2="245" y2="78" stroke="#30303A" stroke-width="1.8"/>
+
+      <!-- Animated signal dot travelling top path -->
+      <circle r="4" fill="#FF5500">
+        <animateMotion dur="3.2s" repeatCount="indefinite" path="M60,78 L150,30 L245,78"/>
+      </circle>
+      <!-- Animated signal dot travelling bottom path -->
+      <circle r="3.5" fill="#F5F5F2" opacity="0">
+        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.92;1" dur="3.2s" begin="1.6s" repeatCount="indefinite"/>
+        <animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite" path="M60,78 L150,126 L245,78"/>
+      </circle>
+
+      <!-- Nodes -->
+      <circle cx="60" cy="78" r="16" fill="#141419" stroke="#F5F5F2" stroke-width="2"/>
+      <circle cx="60" cy="78" r="4.5" fill="#F5F5F2"/>
+
+      <circle cx="150" cy="30" r="14" fill="#141419" stroke="#FF5500" stroke-width="2"/>
+      <circle cx="150" cy="30" r="4" fill="#FF5500"/>
+
+      <circle cx="150" cy="126" r="14" fill="#141419" stroke="#FF5500" stroke-width="2"/>
+      <circle cx="150" cy="126" r="4" fill="#FF5500"/>
+
+      <circle cx="245" cy="78" r="18" fill="#141419" stroke="#4ADE80" stroke-width="2"/>
+      <circle cx="245" cy="78" r="5" fill="#4ADE80">
+        <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Tiny clean node labels -->
+      <g class="mono" font-size="10" fill="#8A8A92" text-anchor="middle" letter-spacing="0.8">
+        <text x="60" y="114">PLAN</text>
+        <text x="150" y="8">BUILD</text>
+        <text x="150" y="158">CHECK</text>
+        <text x="245" y="116" fill="#4ADE80">SHIP</text>
+      </g>
+    </g>
+
+    <rect x="0.75" y="0.75" width="1198.5" height="278.5" rx="13.5" ry="13.5" fill="none" stroke="#232329" stroke-width="1.5"/>
+  </g>
+</svg>
