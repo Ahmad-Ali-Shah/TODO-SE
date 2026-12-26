@@ -257,6 +257,9 @@ def run_single(live_models: list[str]) -> None:
         (f"   {MUTED('Selected :')}  {GREEN(str(res['selected_model']))}", 15 + len(str(res["selected_model"]))),
         (f"   {MUTED('Status   :')}  {st_col}", 15 + len(st_plain)),
     ]
+    if res.get("prompt_tokens") is not None or res.get("completion_tokens") is not None:
+        tok_s = f"{res.get('prompt_tokens') or 0} in / {res.get('completion_tokens') or 0} out"
+        rows.append((f"   {MUTED('Tokens   :')}  {CYAN(tok_s)}", 15 + len(tok_s)))
     if res.get("estimated_savings_pct") is not None:
         sv = f"{res['estimated_savings_pct']}% estimated vs single flagship"
         rows.append((f"   {MUTED('Savings  :')}  {ORANGE(sv)}", 15 + len(sv)))
