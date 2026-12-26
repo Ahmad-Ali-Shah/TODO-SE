@@ -40,10 +40,10 @@ PROVIDER_MAP: dict[str, tuple[str, str, str, str]] = {
     "claude-haiku-3.5": ("anthropic", "claude-3-5-haiku-latest", "ANTHROPIC_API_KEY", "https://api.anthropic.com/v1/messages"),
     "claude-sonnet-4": ("anthropic", "claude-sonnet-4-20250514", "ANTHROPIC_API_KEY", "https://api.anthropic.com/v1/messages"),
     "claude-opus-4": ("anthropic", "claude-opus-4-20250514", "ANTHROPIC_API_KEY", "https://api.anthropic.com/v1/messages"),
+    "llama-3.3-70b": ("openai", "llama-3.3-70b-versatile", "GROQ_API_KEY", "https://api.groq.com/openai/v1/chat/completions"),
     "qwen3-8b": ("openrouter", "qwen/qwen3-8b", "OPENROUTER_API_KEY", "https://openrouter.ai/api/v1/chat/completions"),
     "qwen3-235b": ("openrouter", "qwen/qwen3-235b-a22b", "OPENROUTER_API_KEY", "https://openrouter.ai/api/v1/chat/completions"),
     "qwen3-coder": ("openrouter", "qwen/qwen3-coder", "OPENROUTER_API_KEY", "https://openrouter.ai/api/v1/chat/completions"),
-    "llama-3.3-70b": ("openrouter", "meta-llama/llama-3.3-70b-instruct", "OPENROUTER_API_KEY", "https://openrouter.ai/api/v1/chat/completions"),
     "mistral-large": ("openrouter", "mistralai/mistral-large", "OPENROUTER_API_KEY", "https://openrouter.ai/api/v1/chat/completions"),
     "ollama-qwen-coder": ("ollama", "qwen2.5-coder:7b", "", "http://127.0.0.1:11434/api/chat"),
     "ollama-deepseek-r1": ("ollama", "deepseek-r1:14b", "", "http://127.0.0.1:11434/api/chat"),
@@ -267,7 +267,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if not available_ids:
         print(
-            "Error: No live provider API keys found. Set DEEPSEEK_API_KEY, OPENAI_API_KEY, "
+            "Error: No live provider API keys found. Set GROQ_API_KEY, DEEPSEEK_API_KEY, OPENAI_API_KEY, "
             "GEMINI_API_KEY, ANTHROPIC_API_KEY, OPENROUTER_API_KEY, or TODO_USE_OLLAMA=1 "
             "(or pass --available with --dry-run).",
             file=sys.stderr,
