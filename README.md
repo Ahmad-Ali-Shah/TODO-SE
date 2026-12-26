@@ -69,7 +69,7 @@ python3 scripts/todo_console.py
 3. **Backup Failover** : Shows a failed primary AI switching smoothly to the backup AI.
 
 <p align="center">
-  <img src="./assets/proof/03_failover_switch.png" alt="TODO SE Failover Switch" width="760" />
+  <img src="./assets/proof/03_live_failover_29in_27out.png" alt="TODO SE Failover Switch" width="760" />
 </p>
 
 4. **Dynamic Branching (Small Task)** : Uses only 1 focused branch when the task is simple.
