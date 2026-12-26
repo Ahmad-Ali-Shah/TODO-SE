@@ -70,10 +70,56 @@ def classify_task(task: str) -> str:
     return "task-dispatcher"
 
 
+def load_custom_providers() -> list[str]:
+    """
+    Generic provider loader: supports ANY OpenAI-compatible API via:
+      1. Env vars: TODO_API_BASE + TODO_API_KEY + TODO_MODEL (comma-separated models)
+      2. Optional file: providers.json -> [{"id": "...", "base_url": "...", "api_key_env": "...", "model": "...", "relative_cost": 0.5}]
+    Zero hardcoded vendor lock-in.
+    """
+    added: list[str] = []
+
+    base = os.environ.get("TODO_API_BASE", "").strip()
+    key_val = os.environ.get("TODO_API_KEY", "").strip()
+    models_env = os.environ.get("TODO_MODEL", "").strip()
+    if base and key_val and models_env:
+        url = base.rstrip("/")
+        if not url.endswith("/chat/completions"):
+            url += "/chat/completions"
+        for m in [x.strip() for x in models_env.split(",") if x.strip()]:
+            mr.DEFAULT_CATALOG[m] = mr.normalize_custom_model(
+                m, {"vendor": "Custom", "relative_cost": float(os.environ.get("TODO_MODEL_COST", "0.5"))}
+            )
+            PROVIDER_MAP[m] = ("openai", m, "TODO_API_KEY", url)
+            added.append(m)
+
+    for cfg_path in (Path("providers.json"), SCRIPT_DIR.parent / "providers.json"):
+        if cfg_path.exists():
+            try:
+                entries = json.loads(cfg_path.read_text(encoding="utf-8"))
+                for item in entries if isinstance(entries, list) else []:
+                    mid = str(item["id"])
+                    url = str(item["base_url"]).rstrip("/")
+                    if not url.endswith("/chat/completions"):
+                        url += "/chat/completions"
+                    env_name = str(item.get("api_key_env", "TODO_API_KEY"))
+                    api_model = str(item.get("model", mid))
+                    mr.DEFAULT_CATALOG[mid] = mr.normalize_custom_model(mid, item)
+                    PROVIDER_MAP[mid] = ("openai", api_model, env_name, url)
+                    if os.environ.get(env_name):
+                        added.append(mid)
+            except Exception:
+                pass
+            break
+    return added
+
+
 def discover_live_models() -> list[str]:
-    """Detect models that have credentials configured (or local Ollama opt-in)."""
-    available: list[str] = []
+    """Detect models that have credentials configured (built-in + ANY custom provider)."""
+    available: list[str] = list(load_custom_providers())
     for mid, (proto, _api_id, env_key, _url) in PROVIDER_MAP.items():
+        if mid in available:
+            continue
         if proto == "ollama":
             if os.environ.get("OLLAMA_HOST") or os.environ.get("TODO_USE_OLLAMA") == "1":
                 available.append(mid)

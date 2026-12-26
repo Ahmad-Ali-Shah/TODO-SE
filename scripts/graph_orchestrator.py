@@ -164,6 +164,20 @@ def run_graph(
             )
             candidate_out = exec_res["output"]
 
+            if not dry_run and "OK" not in exec_res["status"]:
+                history.append({
+                    "attempt": attempt_idx + 1,
+                    "model": chosen_model,
+                    "critic_model": None,
+                    "critic_score": None,
+                    "verdict": "PROVIDER_ERROR",
+                    "feedback": f"Provider call failed ({exec_res['attempts'][-1]['status'] if exec_res['attempts'] else exec_res['status']}).",
+                })
+                final_model = chosen_model
+                final_score = 0
+                final_status = "PROVIDER_ERROR"
+                continue
+
             critic_model = pick_critic_model(available_ids, exclude=chosen_model)
             if dry_run:
                 is_sim_fail = (simulate_low_score_branch == br["id"] and attempt_idx == 0)
