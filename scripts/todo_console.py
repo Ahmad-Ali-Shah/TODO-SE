@@ -43,7 +43,7 @@ KEY_SLOTS = [
     ("GEMINI_API_KEY", "Google Gemini", "AI Studio keys (AIza...)"),
     ("DEEPSEEK_API_KEY", "DeepSeek", "DeepSeek V3 / R1"),
     ("OPENAI_API_KEY", "OpenAI", "GPT-4o / GPT-4o-mini / o3"),
-    ("ANTHROPIC_API_KEY", "Anthropic", "Claude Haiku / Sonnet / Opus"),
+    ("ANTHROPIC_API_KEY", "Anthropic", "Claude Haiku/Sonnet/Opus"),
 ]
 
 
@@ -292,8 +292,11 @@ def run_graph_cli(live_models: list[str]) -> None:
     rows: list[tuple[str, int]] = [
         ("", 0),
         (f"   {WHITE('GRAPH EXECUTION COMPLETE')}  {CYAN(str(res['branches_created']) + ' branches')}", len(hdr_plain)),
-        (MUTED("  " + "─" * 62), 64),
     ]
+    if use_dry:
+        note = "   (demo sample pool — connect live keys via [5])"
+        rows.append((MUTED(note), len(note)))
+    rows.append((MUTED("  " + "─" * 62), 64))
     for b in res["branches"]:
         sc = f"{b['final_critic_score']}/100"
         esc = " [ESC]" if b["escalated"] else ""
