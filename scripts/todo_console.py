@@ -190,7 +190,7 @@ def print_home(live_models: list[str]) -> None:
             rendered = f"   {ORANGE('[' + key + ']')}  {WHITE(title.ljust(24))}{MUTED(desc)}"
         else:
             full_plain = left_plain
-            rendered = f"   {ORANGE('[' + key + ']')}  {MUTED(title)}"
+            rendered = f"   {ORANGE('[' + key + ']')}  {MUTED(title.ljust(24))}"
         lines.append((rendered, len(full_plain)))
     lines.append(("", 0))
     draw_box(lines, box_w)
