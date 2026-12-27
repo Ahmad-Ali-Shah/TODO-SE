@@ -52,6 +52,18 @@ python3 scripts/todo_console.py
 5. **Independent Quality Check** : Another AI reviews the result and upgrades weak branches when needed.
 6. **Saved History** : Keeps a clean log of every task, chosen AI, status, and score on your computer.
 
+## Cost Estimate Note
+
+Percentage savings shown in the routing plan (such as `91.6%` to `96%`) are **estimates** calculated from a static local cost catalog. They compare the weighted average cost index of routed roles (`0.503x` to `0.584x`) against running every role on the single highest-cost flagship baseline (`gemini-2.5-pro` at `6.0x` relative cost), not measured billing invoices from live production runs.
+
+## Running Tests
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+These mocked unit tests verify routing, failover switching, and dynamic branching behavior only (no API keys required). They do not prove real API cost savings.
+
 ## Console Proof
 
 1. **Live Console** : Shows your connected models and clean menu right in the terminal.
