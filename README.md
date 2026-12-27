@@ -54,7 +54,11 @@ python3 scripts/todo_console.py
 
 ## Cost Estimate Note
 
-Percentage savings shown in the routing plan (such as `91.6%` to `96%`) are **estimates** calculated from a static local cost catalog. They compare the weighted average cost index of routed roles (`0.503x` to `0.584x`) against running every role on the single highest-cost flagship baseline (`gemini-2.5-pro` at `6.0x` relative cost), not measured billing invoices from live production runs.
+Percentage savings in the routing plan are **estimates** from a static local cost catalog, not measured billing invoices:
+
+- **vs. `gemini-2.5-pro` (`6.0x` baseline):** Weighted routed roles (`0.503x` to `0.584x`) equal **`90.3%` to `91.6%`** estimated savings (matching the `91.6%` screenshot below).
+- **vs. All-Opus (`15.0x` baseline in `references/MODEL_CAPABILITY_MATRIX.md`):** Weighted routed roles (`0.50x`) equal **`96.7%`** estimated savings.
+- **Single cheap role (`0.15x` vs. `6.0x`):** The `97.5%` shown in the failover screenshot applies only to that single lightweight `task-dispatcher` call, not a full project run.
 
 ## Running Tests
 
